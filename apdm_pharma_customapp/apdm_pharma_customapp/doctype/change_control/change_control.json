@@ -1,0 +1,1139 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "CCF.-.MM.-.YYYY.-.#####",
+ "creation": "2026-01-12 15:14:43.243821",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "date_of_initiation",
+  "initiating_person",
+  "column_break_gc1eh",
+  "department",
+  "change_related_to_section",
+  "change_area",
+  "others_specify",
+  "title_of_change",
+  "column_break_sg3pw",
+  "market",
+  "other_markets_specify",
+  "ref_number",
+  "core_change_description_section",
+  "existing_system",
+  "attach_file_es",
+  "reason_justification",
+  "attach_file_rfc",
+  "column_break_mt31q",
+  "proposed_changes",
+  "attach_file_pc",
+  "initiator_declaration_section",
+  "initiator_name",
+  "column_break_hojjy",
+  "initiating_date",
+  "review_by_initiating_department_head_section",
+  "review_note",
+  "initiating_comment",
+  "column_break_vjsg3",
+  "initiating_identified_by",
+  "initiating_identified_date",
+  "evaluation_required_by_other_department_section",
+  "evaluation_note",
+  "evaluation_departments",
+  "dept_others_specify",
+  "column_break_eval",
+  "evaluated_by_qa",
+  "evaluated_date",
+  "categorization_section",
+  "categorization",
+  "column_break_cat",
+  "risk_assessment",
+  "risk_note",
+  "production_tab",
+  "production_evaluation_section",
+  "production_impact_note",
+  "production_impact_assessment_table",
+  "section_break_gcotg",
+  "production_comment",
+  "column_break_ina6k",
+  "production_identified_by",
+  "production_identified_date",
+  "production_tcd",
+  "quality_control_tab",
+  "quality_control_evaluation_section",
+  "quality_control_impact_note",
+  "quality_control_impact_assessment_table",
+  "section_break_fx1tx",
+  "quality_control_comment",
+  "column_break_slxsw",
+  "quality_control_identified_by",
+  "quality_control_identified_date",
+  "quality_control_tcd",
+  "qc_microbiology_tab",
+  "quality_control_microbiology_evaluation_section",
+  "quality_control_microbiology_impact_note",
+  "quality_control_microbiology_impact_assessment_table",
+  "section_break_mhdy0",
+  "quality_control_microbiology_comment",
+  "column_break_q6hd6",
+  "quality_control_microbiology_identified_by",
+  "quality_control_microbiology_identified_date",
+  "quality_control_microbiology_tcd",
+  "warehouse_tab",
+  "warehouse_evaluation_section",
+  "warehouse_impact_note",
+  "warehouse_impact_assessment_table",
+  "section_break_3ouzi",
+  "warehouse_comment",
+  "column_break_qgyyr",
+  "warehouse_identified_by",
+  "warehouse_identified_date",
+  "warehouse_tcd",
+  "project_and_engineering_tab",
+  "project_and_engineering_evaluation_section",
+  "project_and_engineering_impact_note",
+  "project_and_engineering_impact_assessment_table",
+  "section_break_mhm6a",
+  "project_and_engineering_comment",
+  "column_break_ctkz7",
+  "project_and_engineering_identified_by",
+  "project_and_engineering_identified_date",
+  "project_and_engineering_tcd",
+  "hr_and_administration_tab",
+  "human_resources_and_administration_evaluation_section",
+  "human_resources_and_administration_impact_note",
+  "human_resources_and_administration_impact_assessment_table",
+  "section_break_bo54w",
+  "human_resources_and_administration_comment",
+  "column_break_1n15s",
+  "human_resources_and_administration_identified_by",
+  "human_resources_and_administration_identified_date",
+  "human_resources_and_administration_tcd",
+  "it_tab",
+  "information_technology_evaluation_section",
+  "information_technology_impact_note",
+  "information_technology_impact_assessment_table",
+  "section_break_ws7cx",
+  "information_technology_comment",
+  "column_break_gy7ic",
+  "information_technology_identified_by",
+  "information_technology_identified_date",
+  "information_technology_tcd",
+  "formulation_and_development_tab",
+  "formulation_and_development_evaluation_section",
+  "formulation_and_development_impact_note",
+  "formulation_and_development_impact_assessment_table",
+  "section_break_jicsp",
+  "formulation_and_development_comment",
+  "column_break_mphtv",
+  "formulation_and_development_identified_by",
+  "formulation_and_development_identified_date",
+  "formulation_and_development_tcd",
+  "analytical_development_laboratory_tab",
+  "analytical_development_laboratory_evaluation_section",
+  "analytical_development_laboratory_impact_note",
+  "analytical_development_laboratory_impact_assessment_table",
+  "section_break_jntoc",
+  "analytical_development_laboratory_comment",
+  "column_break_blzsq",
+  "analytical_development_laboratory_identified_by",
+  "analytical_development_laboratory_identified_date",
+  "analytical_development_laboratory_tcd",
+  "analytical_quality_assurance_tab",
+  "analytical_quality_assurance_evaluation_section",
+  "analytical_quality_assurance_impact_note",
+  "analytical_quality_assurance_impact_assessment_table",
+  "section_break_8pbeu",
+  "analytical_quality_assurance_comment",
+  "column_break_4l2ep",
+  "analytical_quality_assurance_identified_by",
+  "analytical_quality_assurance_identified_date",
+  "analytical_quality_assurance_tcd",
+  "purchase_tab",
+  "purchase_evaluation_section",
+  "purchase_impact_note",
+  "purchase_impact_assessment_table",
+  "section_break_pzqrv",
+  "purchase_comment",
+  "column_break_wh5ux",
+  "purchase_identified_by",
+  "purchase_identified_date",
+  "purchase_tcd",
+  "quality_assurance_tab",
+  "quality_assurance_evaluation_section",
+  "quality_assurance_impact_note",
+  "quality_assurance_impact_assessment_table",
+  "section_break_x1d7o",
+  "quality_assurance_comment",
+  "column_break_behuh",
+  "quality_assurance_identified_by",
+  "quality_assurance_identified_date",
+  "quality_assurance_tcd",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "date_of_initiation",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date Of Initiation",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Change Control",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "initiating_person",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Initiating Person",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_gc1eh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "change_related_to_section",
+   "fieldtype": "Section Break",
+   "label": "Change Related To"
+  },
+  {
+   "fieldname": "change_area",
+   "fieldtype": "Data",
+   "label": "Change Area"
+  },
+  {
+   "fieldname": "others_specify",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Others Specify :"
+  },
+  {
+   "fieldname": "column_break_sg3pw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "market",
+   "fieldtype": "Data",
+   "label": "Market"
+  },
+  {
+   "fieldname": "other_markets_specify",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Other Markets Specify :"
+  },
+  {
+   "fieldname": "title_of_change",
+   "fieldtype": "Small Text",
+   "label": "Title Of Change"
+  },
+  {
+   "fieldname": "ref_number",
+   "fieldtype": "Data",
+   "label": "Ref. Number(If Any)"
+  },
+  {
+   "fieldname": "existing_system",
+   "fieldtype": "Small Text",
+   "label": "Existing System"
+  },
+  {
+   "fieldname": "column_break_mt31q",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "core_change_description_section",
+   "fieldtype": "Section Break",
+   "label": "Core Change Description"
+  },
+  {
+   "fieldname": "attach_file_es",
+   "fieldtype": "Attach",
+   "label": "Attach Additional sheet if required"
+  },
+  {
+   "fieldname": "proposed_changes",
+   "fieldtype": "Small Text",
+   "label": "Proposed Changes"
+  },
+  {
+   "fieldname": "attach_file_pc",
+   "fieldtype": "Attach",
+   "label": "Attach Additional Sheet if required"
+  },
+  {
+   "fieldname": "reason_justification",
+   "fieldtype": "Small Text",
+   "label": "Reason/ Justification"
+  },
+  {
+   "fieldname": "attach_file_rfc",
+   "fieldtype": "Attach",
+   "label": "Attach Additional sheet if required"
+  },
+  {
+   "fieldname": "evaluation_required_by_other_department_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by other Department"
+  },
+  {
+   "fieldname": "evaluation_note",
+   "fieldtype": "HTML",
+   "label": "Evaluation Note",
+   "options": "<p>Select the departments whose comments/concurrence is required for implementation of proposed change. The selected department should write their comments under review comments section (but not limited to)</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "evaluation_departments",
+   "fieldtype": "Data",
+   "label": "Evaluation Departments"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "dept_others_specify",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Others (Specify)"
+  },
+  {
+   "fieldname": "column_break_eval",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "evaluated_by_qa",
+   "fieldtype": "Data",
+   "label": "Evaluated By QA [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Today",
+   "fieldname": "evaluated_date",
+   "fieldtype": "Date",
+   "label": "Evaluation Date"
+  },
+  {
+   "fieldname": "categorization_section",
+   "fieldtype": "Section Break",
+   "label": "Categorization"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "categorization",
+   "fieldtype": "Select",
+   "label": "Categorization",
+   "options": "\nMajor\nMinor"
+  },
+  {
+   "fieldname": "column_break_cat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "risk_assessment",
+   "fieldtype": "Select",
+   "label": "Risk Assessment",
+   "options": "\nRequired\nNot required"
+  },
+  {
+   "fieldname": "risk_note",
+   "fieldtype": "HTML",
+   "label": "Risk Note",
+   "options": "<p>(Risk of change on product / other batches other products / system / process):</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "production_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by Production Department"
+  },
+  {
+   "fieldname": "production_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "production_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "production_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "production_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By Production Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "production_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "production_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "fieldname": "initiator_declaration_section",
+   "fieldtype": "Section Break",
+   "label": "Initiator Declaration"
+  },
+  {
+   "fieldname": "initiator_name",
+   "fieldtype": "Data",
+   "label": "Initiator Name"
+  },
+  {
+   "default": "Today",
+   "fieldname": "initiating_date",
+   "fieldtype": "Date",
+   "label": "Initiating Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "review_by_initiating_department_head_section",
+   "fieldtype": "Section Break",
+   "label": "Review by initiating Department Head"
+  },
+  {
+   "fieldname": "review_note",
+   "fieldtype": "HTML",
+   "label": "Review Note",
+   "options": "<p>In part of the departmental impact assessment/evaluation, the Initiating Department Head shall tick \u221a the Document / Activity that will be impacted by the change and needs updation in their section.</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "initiating_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "initiating_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified by initiating Department Head"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Today",
+   "fieldname": "initiating_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by Quality Control Department"
+  },
+  {
+   "fieldname": "quality_control_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By Quality Control Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_microbiology_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by QC Microbiology Department"
+  },
+  {
+   "fieldname": "quality_control_microbiology_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_microbiology_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_microbiology_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_microbiology_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By QC Microbiology Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_microbiology_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_control_microbiology_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "warehouse_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by Warehouse Department"
+  },
+  {
+   "fieldname": "warehouse_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "warehouse_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "warehouse_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "warehouse_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By Warehouse Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "warehouse_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "warehouse_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "project_and_engineering_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by Project and Engineering Department"
+  },
+  {
+   "fieldname": "project_and_engineering_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "project_and_engineering_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "project_and_engineering_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "project_and_engineering_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By Project and Engineering Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "project_and_engineering_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "project_and_engineering_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "human_resources_and_administration_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by HR and Administration Department"
+  },
+  {
+   "fieldname": "human_resources_and_administration_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "human_resources_and_administration_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "human_resources_and_administration_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "human_resources_and_administration_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By HR Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "human_resources_and_administration_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "human_resources_and_administration_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "information_technology_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by IT Department"
+  },
+  {
+   "fieldname": "information_technology_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "information_technology_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "information_technology_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "information_technology_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By IT Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "information_technology_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "information_technology_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "formulation_and_development_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by F&D Department"
+  },
+  {
+   "fieldname": "formulation_and_development_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "formulation_and_development_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "formulation_and_development_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "formulation_and_development_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By F&D Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "formulation_and_development_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "formulation_and_development_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_development_laboratory_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by ADL Department"
+  },
+  {
+   "fieldname": "analytical_development_laboratory_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_development_laboratory_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_development_laboratory_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_development_laboratory_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By ADL Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_development_laboratory_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_development_laboratory_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_quality_assurance_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by AQA Department"
+  },
+  {
+   "fieldname": "analytical_quality_assurance_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_quality_assurance_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_quality_assurance_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_quality_assurance_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By AQA Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_quality_assurance_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "analytical_quality_assurance_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "purchase_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by Purchase Department"
+  },
+  {
+   "fieldname": "purchase_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "purchase_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "purchase_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "purchase_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By Purchase Head/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "purchase_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "purchase_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_assurance_evaluation_section",
+   "fieldtype": "Section Break",
+   "label": "Evaluation required by Quality Assurance Department"
+  },
+  {
+   "fieldname": "quality_assurance_impact_note",
+   "fieldtype": "HTML",
+   "label": "Impact Note",
+   "options": "<p>Tick \u221a on the Document/Activity which will be affected by the change and needs updation:</p>"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_assurance_impact_assessment_table",
+   "fieldtype": "Table",
+   "label": "Impact Assessment",
+   "options": "Change Control Impact Assessment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_assurance_comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_assurance_identified_by",
+   "fieldtype": "Data",
+   "label": "Identified By QA Manager/ Designee [Sign & Date]"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_assurance_identified_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quality_assurance_tcd",
+   "fieldtype": "Data",
+   "label": "TCD"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Initiating Department",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_hojjy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vjsg3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ina6k",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_gcotg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_fx1tx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "column_break_slxsw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_mhdy0",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_q6hd6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_3ouzi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_qgyyr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_mhm6a",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_ctkz7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_bo54w",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_1n15s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_ws7cx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_gy7ic",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_jicsp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_mphtv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_jntoc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_blzsq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_8pbeu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_4l2ep",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_pzqrv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_wh5ux",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "section_break_x1d7o",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_behuh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Status",
+   "options": "Draft\nSubmitted\nUnder Dept. Head Review\nUnder QA Review\nUnder CFT Review\nUnder QA Head Review\nQA Head Approved\nClosed"
+  },
+  {
+   "fieldname": "production_tab",
+   "fieldtype": "Tab Break",
+   "label": "Production"
+  },
+  {
+   "fieldname": "quality_control_tab",
+   "fieldtype": "Tab Break",
+   "label": "Quality Control"
+  },
+  {
+   "fieldname": "qc_microbiology_tab",
+   "fieldtype": "Tab Break",
+   "label": "QC Microbiology"
+  },
+  {
+   "fieldname": "warehouse_tab",
+   "fieldtype": "Tab Break",
+   "label": "Warehouse"
+  },
+  {
+   "fieldname": "project_and_engineering_tab",
+   "fieldtype": "Tab Break",
+   "label": "Project and Engineering"
+  },
+  {
+   "fieldname": "hr_and_administration_tab",
+   "fieldtype": "Tab Break",
+   "label": "HR and Administration"
+  },
+  {
+   "fieldname": "it_tab",
+   "fieldtype": "Tab Break",
+   "label": "IT"
+  },
+  {
+   "fieldname": "formulation_and_development_tab",
+   "fieldtype": "Tab Break",
+   "label": "F&D"
+  },
+  {
+   "fieldname": "analytical_development_laboratory_tab",
+   "fieldtype": "Tab Break",
+   "label": "ADL"
+  },
+  {
+   "fieldname": "analytical_quality_assurance_tab",
+   "fieldtype": "Tab Break",
+   "label": "AQA"
+  },
+  {
+   "fieldname": "purchase_tab",
+   "fieldtype": "Tab Break",
+   "label": "Purchase"
+  },
+  {
+   "fieldname": "quality_assurance_tab",
+   "fieldtype": "Tab Break",
+   "label": "Quality Assurance"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-20 19:02:53.200323",
+ "modified_by": "Administrator",
+ "module": "Apdm Pharma Customapp",
+ "name": "Change Control",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -99,6 +99,10 @@ app_license = "MIT"
 # permission_query_conditions = {
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
+permission_query_conditions = {
+    "Change Control": "apdm_pharma_customapp.apdm_pharma_customapp.doctype.change_control.change_control.get_permission_query_conditions"
+}
+
 #
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
@@ -123,6 +127,12 @@ app_license = "MIT"
 # 		"on_trash": "method"
 # 	}
 # }
+# doc_events = {
+#   "Change Control": {
+#     "on_update": "apdm_pharma_customapp.apdm_pharma_customapp.doctype.change_control.change_control.on_update"
+#   }
+# }
+
 
 # Scheduled Tasks
 # ---------------
