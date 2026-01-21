@@ -136,7 +136,7 @@ def send_to_cft(docname, selected_departments=None):
     
     # Map selected departments to actual department names for querying (based on your multiselect options)
     dept_mapping = {
-        'Regulatory Affairs': 'Regulatory Affairs - AP',  # Adjust as per your Employee departments
+        'Regulatory Affairs': 'Regulatory Affairs - AP',  
         'Quality Assurance': 'Quality Assurance - AP',
         'AQA': 'AQA - AP',
         'Production': 'Production - AP',
@@ -149,8 +149,8 @@ def send_to_cft(docname, selected_departments=None):
         'Purchase': 'Purchase - AP',
         'ADL': 'ADL - AP',
         'Project and Engineering': 'Project and Engineering - AP',
-        'Customer/Contract Giver': None,  # Skip if no dept
-        'Others': None  # Handle separately, e.g., custom notification
+        'Customer/Contract Giver': None,  
+        'Others': None  
     }
     
     selected_depts_list = [dept.strip() for dept in selected_departments.split(',') if dept.strip()] if selected_departments else []
@@ -229,4 +229,125 @@ def send_to_cft(docname, selected_departments=None):
         "message": _("Change Control sent to CFT. Notifications sent to: {0}").format(", ".join(notifications_sent)),
         "notifications_sent": notifications_sent
     }
+    
+@frappe.whitelist()
+def submit_cft_review(docname, department):
+    """
+    Simple version: Append actual dept to completed_cft_depts.
+    Maps multiselect depts to actual Employee depts for check.
+    """
+    doc = frappe.get_doc("Change Control", docname)
+    doc.check_permission("write")
+    
+    # Dept mapping (short multiselect to full Employee depts, from your TAB_GROUPS)
+    dept_mapping = {
+        'Production': 'Production - AP',
+        'Quality control': 'Quality Control - AP',
+        'QC Microbiology': 'QC Microbiology - AP',
+        'Project and Engineering': 'Project and Engineering - AP',
+        'Quality Assurance': 'Quality Assurance - AP',
+        'AQA': 'AQA - AP',
+        'Warehouse': 'Warehouse - AP',
+        'HR and Administration': 'HR and Administration - AP',
+        'IT': 'IT - AP',
+        'F&D': 'F&D - AP',
+        'ADL': 'ADL - AP',
+        'Purchase': 'Purchase - AP',
+        'Regulatory Affairs': 'Regulatory Affairs - AP',  # Add if needed
+        'Customer/Contract Giver': 'Customer/Contract Giver - AP',  # Add if needed
+        'Others': 'Others - AP'  # Handle custom
+    }
+    
+    # Get current completed depts as list (actual depts)
+    completed_list = doc.completed_cft_depts.split(',') if doc.completed_cft_depts else []
+    completed_list = [d.strip() for d in completed_list if d.strip()]
+    
+    # Add actual department if not already there
+    if department not in completed_list:
+        completed_list.append(department)
+        doc.completed_cft_depts = ','.join(completed_list)
+    
+    doc.save()
+    
+    # Get selected depts from multiselect and map to actual depts
+    selected_multiselect = [d.strip() for d in doc.evaluation_departments.split(',') if d.strip()]
+    selected_actual_depts = [dept_mapping.get(d, d) for d in selected_multiselect]  # Map or use as-is
+    
+    # Check if all mapped selected depts have completed
+    all_completed = all(actual_dept in completed_list for actual_dept in selected_actual_depts)
+    
+    if all_completed:
+        doc.all_cft_completed = 1
+        doc.db_set("all_cft_completed", 1)
+        doc.save()
+        frappe.msgprint(_("All CFT reviews completed! Button will appear on reload."))
+    
+    # Debug print (remove after testing)
+    frappe.msgprint(_("Debug - Completed: {0}, Selected Actual: {1}, All Done: {2}").format(
+        ','.join(completed_list), ','.join(selected_actual_depts), all_completed))
+    
+    return {
+        "status": "success",
+        "all_completed": all_completed,
+        "message": "Review submitted" + (" and all CFT completed!" if all_completed else ""),
+        "completed_depts": completed_list,
+        "selected_actual": selected_actual_depts  # For console log
+    }
 
+@frappe.whitelist()
+def send_for_qa_approval(docname):
+    """
+    Server method to send Change Control for QA Approval after CFT review.
+    Updates status to 'Under QA Approval'.
+    """
+    doc = frappe.get_doc("Change Control", docname)
+    
+    # Validate permissions
+    doc.check_permission("write")
+    
+    # Update status
+    doc.status = "Under QA Approval"
+    doc.qa_approval_sent_date = nowdate() 
+    doc.qa_approval_sent_by = frappe.session.user_fullname  
+    
+    doc.save()
+    
+@frappe.whitelist()
+def approve_change_control(docname):
+    """
+    Approve the Change Control document.
+    Only accessible to Quality Assurance role when status is 'Under QA Approval'.
+    """
+    
+    doc = frappe.get_doc("Change Control", docname)
+    if doc.status != "Under QA Approval":
+        frappe.throw(_("Change Control can only be approved when status is 'Under QA Approval'."))
+    
+    doc.status = "QA Approved"
+    doc.approved_by = frappe.session.user_fullname
+    doc.approved_date = frappe.utils.nowdate()
+    doc.save()
+    
+    frappe.db.commit()
+    frappe.msgprint(_("Change Control {0} has been approved.").format(docname))
+    return {"status": "Approved", "message": _("Approved successfully.")}
+
+@frappe.whitelist()
+def reject_change_control(docname):
+    """
+    Reject the Change Control document.
+    Only accessible to Quality Assurance role when status is 'Under QA Approval'.
+    """
+    
+    doc = frappe.get_doc("Change Control", docname)
+    if doc.status != "Under QA Approval":
+        frappe.throw(_("Change Control can only be rejected when status is 'Under QA Approval'."))
+    
+    doc.status = "QA Rejected"
+    doc.rejected_by = frappe.session.user_fullname
+    doc.rejected_date = frappe.utils.nowdate()
+    doc.save()
+    
+    frappe.db.commit()
+    frappe.msgprint(_("Change Control {0} has been rejected.").format(docname))
+    return {"status": "Rejected", "message": _("Rejected successfully.")}

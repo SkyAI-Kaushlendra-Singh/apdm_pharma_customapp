@@ -9,6 +9,8 @@
  "engine": "InnoDB",
  "field_order": [
   "status",
+  "all_cft_completed",
+  "completed_cft_depts",
   "date_of_initiation",
   "initiating_person",
   "column_break_gc1eh",
@@ -395,7 +397,7 @@
   {
    "allow_on_submit": 1,
    "fieldname": "production_tcd",
-   "fieldtype": "Data",
+   "fieldtype": "Date",
    "label": "TCD"
   },
   {
@@ -462,7 +464,8 @@
    "fieldname": "quality_control_impact_assessment_table",
    "fieldtype": "Table",
    "label": "Impact Assessment",
-   "options": "Change Control Impact Assessment"
+   "options": "Change Control Impact Assessment",
+   "read_only": 1
   },
   {
    "allow_on_submit": 1,
@@ -591,13 +594,15 @@
    "fieldname": "project_and_engineering_impact_assessment_table",
    "fieldtype": "Table",
    "label": "Impact Assessment",
-   "options": "Change Control Impact Assessment"
+   "options": "Change Control Impact Assessment",
+   "read_only": 1
   },
   {
    "allow_on_submit": 1,
    "fieldname": "project_and_engineering_comment",
    "fieldtype": "Small Text",
-   "label": "Comment"
+   "label": "Comment",
+   "read_only": 1
   },
   {
    "allow_on_submit": 1,
@@ -1046,7 +1051,7 @@
    "fieldtype": "Select",
    "hidden": 1,
    "label": "Status",
-   "options": "Draft\nSubmitted\nUnder Dept. Head Review\nUnder QA Review\nUnder CFT Review\nUnder QA Head Review\nQA Head Approved\nClosed"
+   "options": "Draft\nSubmitted\nUnder Dept. Head Review\nUnder QA Review\nUnder CFT Review\nUnder QA Approval\nUnder QA Head Review\nQA Approved\nQA Rejected\nClosed"
   },
   {
    "fieldname": "production_tab",
@@ -1107,12 +1112,27 @@
    "fieldname": "quality_assurance_tab",
    "fieldtype": "Tab Break",
    "label": "Quality Assurance"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "all_cft_completed",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "All CFT Completed"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "completed_cft_depts",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Completed CFT Depts"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-01-20 19:02:53.200323",
+ "modified": "2026-01-21 18:03:13.745358",
  "modified_by": "Administrator",
  "module": "Apdm Pharma Customapp",
  "name": "Change Control",

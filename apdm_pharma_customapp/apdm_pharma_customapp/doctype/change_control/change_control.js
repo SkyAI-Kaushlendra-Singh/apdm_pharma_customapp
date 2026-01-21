@@ -14,31 +14,53 @@ frappe.ui.form.on('Change Control', {
       }
     }
     
-    // Populate production activities if new document for CFT users
-    if (frappe.user.has_role('Cross Functional Team') && (!frm.doc.production_impact_assessment_table || frm.doc.production_impact_assessment_table.length === 0)) {
-      let production_activities = [
+    if (frappe.user.has_role('Cross Functional Team') && frm.doc.status === "Under CFT Review") {
+      // Generic list of activities (you can customize per department if needed)
+      let generic_activities = [
         "BMR/ BPR",
         "Scale up BMR",
         "Exhibit BMR",
-        "BOM/Recipe in ERP System",
+        "BOM/ Recipe in ERP system",
         "Equipment Equivalency",
-        "Availability of Identical Equipment",
+        "Availability of Identical Equipment / Change Parts",
         "Master List of Equipment/ Instrument",
         "Calibration",
         "SOP",
         "Training / Manual / Matrix",
         "Other, if any"
       ];
-      
-      production_activities.forEach(function(activity) {
-        let row = frm.add_child('production_impact_assessment_table');
-        row.activity = activity;
-        row.impacted_yes = 0;
-        row.impacted_no = 0;
-        row.impacted_tcd = 0;
+
+      // Mapping of child table names to their activity lists (use generic for all, or customize)
+      const child_tables = {
+        'production_impact_assessment_table': generic_activities,
+        'project_and_engineering_impact_assessment_table': generic_activities,
+        'quality_control_impact_assessment_table': generic_activities,
+        'quality_assurance_impact_assessment_table': generic_activities,
+        'quality_control_microbiology_impact_assessment_table': generic_activities,
+        'warehouse_impact_assessment_table': generic_activities,
+        'human_resources_and_administration_impact_assessment_table': generic_activities,
+        'information_technology_impact_assessment_table': generic_activities,
+        'formulation_and_development_impact_assessment_table': generic_activities,
+        'analytical_development_laboratory_impact_assessment_table': generic_activities,
+        'analytical_quality_assurance_impact_assessment_table': generic_activities,
+        'purchase_impact_assessment_table': generic_activities
+        // Add 'quality_control_impact_assessment_table' if it exists for Quality Control
+      };
+
+      // Loop through each child table and populate if empty
+      Object.entries(child_tables).forEach(([table_name, activities]) => {
+        if (!frm.doc[table_name] || frm.doc[table_name].length === 0) {
+          activities.forEach(function(activity) {
+            let row = frm.add_child(table_name);
+            row.activity = activity; // Assuming each child table has 'activity' field
+            row.impacted_yes = 0;   // Adjust fields based on child table structure
+            row.impacted_no = 0;
+            row.impacted_tcd = 0;
+          });
+          frm.refresh_field(table_name);
+          console.log(`Populated ${table_name} with ${activities.length} activities`);
+        }
       });
-      
-      frm.refresh_field('production_impact_assessment_table');
     }
     
     // Multi-select for Change Area (set query if needed)
@@ -48,10 +70,6 @@ frappe.ui.form.on('Change Control', {
   },
   
   refresh: function(frm) { 
-    console.log("User:", frappe.session.user);
-    console.log("Is Dept Head:", frappe.user.has_role('Department Head'));
-    console.log("Is CFT:", frappe.user.has_role('Cross Functional Team'));
-
     // Initially hide all CFT sections for everyone (including new forms)
     frm.set_df_property('review_by_initiating_department_head_section','hidden',1);
     frm.set_df_property('evaluation_required_by_other_department_section','hidden',1);
@@ -60,6 +78,7 @@ frappe.ui.form.on('Change Control', {
     if (frappe.user.has_role('Department Head')) {
       frm.set_df_property('review_by_initiating_department_head_section','hidden', 0);
       frm.set_value('initiating_identified_by', frappe.session.user_fullname);
+      frm.set_df_property('initiating_comment', 'reqd', 1);
     }
     if (frappe.user.has_role('Quality Assurance')) {
       frm.set_df_property('initiating_comment', 'read_only', 1);
@@ -137,18 +156,18 @@ frappe.ui.form.on('Change Control', {
 
     // Define editable fields per group (update with actual field names)
     const FIELD_GROUPS = {
-      PRODUCTION: ['production_comment', 'production_risk_assessment'],  // Update with actual editable fields
-      PROJECT_ENGINEERING: ['project_and_engineering_impact_assessment_table','project_and_engineering_comment', 'project_and_engineering_identified_by', 'project_and_engineering_identified_date', 'project_and_engineering_tcd'],  // Update
-      Quality_Assurance: ['qa_comment', 'qa_evaluation'],  // Update
-      Quality_Control: ['quality_control_comment', 'quality_control_identified_by', 'quality_control_identified_date', 'quality_control_tcd'],  // Update
-      QC_Microbiology: ['qc_micro_comment'],  // Update
-      Warehouse: ['warehouse_comment'],  // Update
-      HR_and_Administration: ['hr_comment'],  // Update
-      IT: ['it_comment'],  // Update
-      F_and_D: ['fd_comment'],  // Update
-      ADL: ['adl_comment'],  // Update
-      AQA: ['aqa_comment'],  // Update
-      Purchase: ['purchase_comment']  // Update
+      PRODUCTION: ['production_impact_assessment_table', 'production_comment', 'production_identified_by', 'production_identified_date', 'production_tcd'],  
+      PROJECT_ENGINEERING: ['project_and_engineering_impact_assessment_table','project_and_engineering_comment', 'project_and_engineering_identified_by', 'project_and_engineering_identified_date', 'project_and_engineering_tcd'], 
+      Quality_Assurance: ['quality_assurance_impact_assessment_table', 'quality_assurance_comment', 'quality_assurance_identified_by', 'quality_assurance_identified_date','quality_assurance_tcd'],  
+      Quality_Control: ['quality_control_impact_assessment_table', 'quality_control_comment', 'quality_control_identified_by', 'quality_control_identified_date', 'quality_control_tcd'],  
+      QC_Microbiology: ['quality_control_microbiology_impact_assessment_table', 'quality_control_microbiology_comment', 'quality_control_microbiology_identified_by', 'quality_control_microbiology_identified_date','quality_control_microbiology_tcd'],  
+      Warehouse: ['warehouse_impact_assessment_table', 'warehouse_comment', 'warehouse_identified_by', 'warehouse_identified_date', 'warehouse_tcd'],  
+      HR_and_Administration: ['human_resources_and_administration_impact_assessment_table', 'human_resources_and_administration_comment', 'human_resources_and_administration_identified_by', 'human_resources_and_administration_identified_date', 'human_resources_and_administration_tcd'],  
+      IT: ['information_technology_impact_assessment_table', 'information_technology_comment', 'information_technology_identified_by', 'information_technology_identified_date', 'information_technology_tcd'],  
+      F_and_D: ['formulation_and_development_impact_assessment_table', 'formulation_and_development_comment', 'formulation_and_development_identified_by', 'formulation_and_development_identified_date', 'formulation_and_development_tcd'],  
+      ADL: ['analytical_development_laboratory_impact_assessment_table', 'analytical_development_laboratory_comment', 'analytical_development_laboratory_identified_by', 'analytical_development_laboratory_identified_date', 'analytical_development_laboratory_tcd'],  
+      AQA: ['analytical_quality_assurance_impact_assessment_table','analytical_quality_assurance_comment', 'analytical_quality_assurance_identified_by', 'analytical_quality_assurance_identified_date', 'analytical_quality_assurance_tcd'],  
+      Purchase: ['purchase_impact_assessment_table', 'purchase_comment', 'purchase_identified_by', 'purchase_identified_date', 'purchase_tcd']  
     };
 
     // Mapping from multiselect options to TAB_GROUPS keys
@@ -180,15 +199,28 @@ frappe.ui.form.on('Change Control', {
     if (!frappe.session.user || frappe.session.user === "Administrator") {
       return;
     }
+    let hide_all_tabs = false;
+
+    if (["Draft", "Submitted", "Under Dept. Head Review", "Under QA Review"].includes(frm.doc.status)) {
+      hide_all_tabs = true;
+      console.log("Status Draft/Submitted: All tabs hidden");
+      Object.values(TAB_GROUPS).forEach(group => {
+        group.sections.forEach(section => {
+          frm.set_df_property(section, "hidden", 1);
+        });
+      });
+    }
 
     frappe.db.get_value("Employee", { user_id: frappe.session.user }, "department").then(r => {
       const user_dept = r?.message?.department;
-      if (!user_dept) return;
+      console.log("User Department from DB:", user_dept); // Debug log
+      if (!user_dept && !frappe.user.has_role('Cross Functional Team')) return; // Skip non-CFT if no dept
 
-      console.log("User Department:", user_dept);
+      console.log("Current Status:", frm.doc.status); // Debug log
 
       // Lock QA evaluation fields after sending to CFT
-      if (frm.doc.status === "Under CFT Review") {
+      if (["Under CFT Review", "Under QA Approval", "QA Approved", "QA Rejected"].includes(frm.doc.status)) {
+        frm.set_df_property('evaluation_required_by_other_department_section','hidden',0);
         frm.set_df_property('evaluation_departments', 'read_only', 1);
         frm.set_df_property('evaluated_by_qa', 'read_only', 1);
         frm.set_df_property('evaluated_date', 'read_only', 1);
@@ -201,20 +233,26 @@ frappe.ui.form.on('Change Control', {
 
       let should_show_sections = false;
 
-      // Existing logic for non-CFT phases
-      if (!frm.doc.evaluation_departments || frm.doc.status !== "Under CFT Review") {
+      // Non-CFT phases logic (with fixed precedence)
+      if ( !hide_all_tabs && ( !frm.doc.evaluation_departments || !["Under CFT Review", "Under QA Approval", "QA Approved", "QA Rejected"].includes(frm.doc.status) ) ) {
+        console.log("Entering non-CFT phase logic"); // Debug
         Object.entries(TAB_GROUPS).forEach(([group_key, group]) => {
           if (group.departments.includes(user_dept)) {
             group.sections.forEach(section => {
               frm.set_df_property(section, "hidden", 0);
             });
             should_show_sections = true;
+            console.log(`Showing sections for user's dept: ${user_dept}`); // Debug
           }
         });
       } else {
+        console.log("Entering CFT/QA phase logic"); // Debug
         // CFT phase: Show only matching selected sections for CFT users
-        const selected_depts = frm.doc.evaluation_departments.split(', ').filter(dept => dept.trim());
-        console.log("Selected Depts for CFT:", selected_depts);
+        let selected_depts = [];
+        if (frm.doc.evaluation_departments) {
+          selected_depts = frm.doc.evaluation_departments.split(', ').filter(dept => dept.trim());
+        }
+        console.log("Selected Depts for CFT/QA:", selected_depts); // Debug log
 
         // Get selected groups
         const selected_groups = new Set();
@@ -224,55 +262,115 @@ frappe.ui.form.on('Change Control', {
             selected_groups.add(group_key);
           }
         });
+        console.log("Selected Groups size:", selected_groups.size); // Debug
 
-        // For CFT users: Show selected sections, but control editability
-        if (frappe.user.has_role('Cross Functional Team') && selected_groups.size > 0) {
-          console.log("CFT user detected - showing selected sections with conditional editability");
+        // QA Approval phase: show ONLY CFT submitted sections (for QA users)
+        if (
+          frappe.user.has_role("Quality Assurance") &&
+          ["Under QA Approval", "QA Approved", "QA Rejected"].includes(frm.doc.status) &&
+          frm.doc.evaluation_departments
+        ) {
+          console.log("QA user in Approval phase - showing selected sections read-only"); // Debug
+          const qa_selected_depts = frm.doc.evaluation_departments.split(', ').map(d => d.trim());
 
-          // Find matching group for user
-          let matching_group = null;
-          Object.entries(TAB_GROUPS).forEach(([group_key, group]) => {
-            if (group.departments.includes(user_dept) && selected_groups.has(group_key)) {
-              matching_group = group_key;
-            }
-          });
-
-          // Show all selected sections
-          selected_groups.forEach(group_key => {
-            TAB_GROUPS[group_key].sections.forEach(section => {
-              frm.set_df_property(section, "hidden", 0);
+          // Hide all sections first
+          Object.values(TAB_GROUPS).forEach(group => {
+            group.sections.forEach(section => {
+              frm.set_df_property(section, "hidden", 1);
             });
           });
 
-          // Apply editability
-          selected_groups.forEach(group_key => {
-            const fields = FIELD_GROUPS[group_key] || [];
-            if (group_key === matching_group) {
-              // Editable for matching
-              fields.forEach(fieldname => {
-                if (frm.fields_dict[fieldname]) {
-                  frm.set_df_property(fieldname, 'read_only', 0);
-                }
+          // Show only selected CFT sections
+          qa_selected_depts.forEach(dept => {
+            const group_key = DEPT_TO_GROUP_MAP[dept];
+            if (group_key && TAB_GROUPS[group_key]) {
+              TAB_GROUPS[group_key].sections.forEach(section => {
+                frm.set_df_property(section, "hidden", 0);
               });
-              console.log(`Editable for matching group: ${group_key}`);
-            } else {
-              // Read-only for non-matching
-              fields.forEach(fieldname => {
-                if (frm.fields_dict[fieldname]) {
-                  frm.set_df_property(fieldname, 'read_only', 1);
-                }
-              });
-              console.log(`Read-only for non-matching group: ${group_key}`);
             }
           });
 
-          if (matching_group) {
+          // Make all fields read-only
+          Object.values(FIELD_GROUPS).flat().forEach(fieldname => {
+            if (frm.fields_dict[fieldname]) {
+              frm.set_df_property(fieldname, "read_only", 1);
+            }
+          });
+          should_show_sections = true;
+        }
+
+        // For CFT users: Show selected sections, but control editability
+        if (frappe.user.has_role('Cross Functional Team')) {
+          console.log("CFT user detected"); // Debug
+          if (selected_groups.size > 0) {
+            console.log("Selected groups >0 - showing all selected sections"); // Debug
+
+            // Find matching group for user
+            let matching_group = null;
+            Object.entries(TAB_GROUPS).forEach(([group_key, group]) => {
+              if (group.departments.includes(user_dept) && selected_groups.has(group_key)) {
+                matching_group = group_key;
+              }
+            });
+            console.log("Matching group for user:", matching_group); // Debug
+
+            // Show all selected sections
+            selected_groups.forEach(group_key => {
+              TAB_GROUPS[group_key].sections.forEach(section => {
+                frm.set_df_property(section, "hidden", 0);
+              });
+            });
+
+            // Apply editability
+            selected_groups.forEach(group_key => {
+              const fields = FIELD_GROUPS[group_key] || [];
+              if (group_key === matching_group) {
+                // Editable for matching
+                fields.forEach(fieldname => {
+                  if (frm.fields_dict[fieldname]) {
+                    frm.set_df_property(fieldname, 'read_only', 0);
+                  }
+                });
+                console.log(`Editable for matching group: ${group_key}`);
+              } else {
+                // Read-only for non-matching
+                fields.forEach(fieldname => {
+                  if (frm.fields_dict[fieldname]) {
+                    frm.set_df_property(fieldname, 'read_only', 1);
+                  }
+                });
+                console.log(`Read-only for non-matching group: ${group_key}`);
+              }
+            });
+
             should_show_sections = true;
           } else {
-            console.log("No matching dept for CFT user - sections shown but all fields read-only");
+            // NEW: If size==0 but CFT user in CFT phase, show user's own section (fallback)
+            console.log("Selected groups size=0 for CFT user - fallback to show own section"); // Debug
+            if (["Under CFT Review"].includes(frm.doc.status) && user_dept) {
+              Object.entries(TAB_GROUPS).forEach(([group_key, group]) => {
+                if (group.departments.includes(user_dept)) {
+                  group.sections.forEach(section => {
+                    frm.set_df_property(section, "hidden", 0);
+                  });
+                  // Make fields read-only since no selected
+                  const fields = FIELD_GROUPS[group_key] || [];
+                  fields.forEach(fieldname => {
+                    if (frm.fields_dict[fieldname]) {
+                      frm.set_df_property(fieldname, 'read_only', 1);
+                    }
+                  });
+                  should_show_sections = true;
+                  console.log(`Fallback: Showing own section for CFT user: ${user_dept}`);
+                }
+              });
+            } else if (!user_dept) {
+              console.warn("CFT user has no department set in Employee - cannot show sections!");
+            }
           }
         } else {
           // For non-CFT in CFT phase: Show only user's matching selected section
+          console.log("Non-CFT user in CFT phase - showing matching only"); // Debug
           selected_depts.forEach(selected_dept => {
             const group_key = DEPT_TO_GROUP_MAP[selected_dept];
             if (group_key && TAB_GROUPS[group_key] && TAB_GROUPS[group_key].departments.includes(user_dept)) {
@@ -280,8 +378,46 @@ frappe.ui.form.on('Change Control', {
                 frm.set_df_property(section, "hidden", 0);
               });
               should_show_sections = true;
+              console.log(`Showing matching section for non-CFT: ${selected_dept}`);
             }
           });
+        }
+
+        // Add "Submit My Review" button for CFT users
+        if (frappe.user.has_role('Cross Functional Team') &&
+            frm.doc.docstatus === 1 &&
+            frm.doc.status === "Under CFT Review" &&
+            !frm.doc.all_cft_completed
+           ) {
+          let completed_depts = frm.doc.completed_cft_depts ? frm.doc.completed_cft_depts.split(',') : [];
+          let user_dept_submitted = completed_depts.includes(user_dept);
+          
+          if (!user_dept_submitted) {
+            frm.add_custom_button(__('Submit My Review'), () => {
+              frappe.confirm('Are you sure you have completed your review?', () => {
+                frappe.call({
+                  method: "apdm_pharma_customapp.apdm_pharma_customapp.doctype.change_control.change_control.submit_cft_review",
+                  args: { 
+                    docname: frm.doc.name,
+                    department: user_dept  
+                  },
+                  callback: (r) => {
+                    if (r.message.all_completed) {
+                      frm.set_value('all_cft_completed', 1);
+                      frm.reload_doc();
+                      frappe.msgprint(__('All CFT reviews completed!'));
+                    } else {
+                      frm.reload_doc();
+                      frappe.msgprint(__('Your review submitted. Waiting for others.'));
+                    }
+                  }
+                });
+              });
+            }).addClass("btn-primary");
+          } else {
+            // Optional: Show message if already submitted
+            frappe.msgprint(__('You have already submitted your review.'));
+          }
         }
       }
     });
@@ -332,9 +468,93 @@ frappe.ui.form.on('Change Control', {
       }).addClass("btn-primary");
     }
 
+    if (frappe.user.has_role('Cross Functional Team') &&
+        frm.doc.docstatus === 1 &&
+        frm.doc.status === "Under CFT Review" &&
+        cint(frm.doc.all_cft_completed) === 1  
+       ) {
+      frm.add_custom_button(__('Send For QA Approval'), () => {
+        frappe.call({
+          method: "apdm_pharma_customapp.apdm_pharma_customapp.doctype.change_control.change_control.send_for_qa_approval",  
+          args: { 
+            docname: frm.doc.name
+          },
+          callback: () => {
+            frm.reload_doc();  
+          }
+        });
+      }).addClass("btn-primary");
+    }
+
+    // NEW: Add Approve and Reject buttons for QA user when status is Under QA Approval
+    if (frappe.user.has_role("Quality Assurance") && 
+        frm.doc.docstatus === 1 && 
+        frm.doc.status === "Under QA Approval") {
+      frm.add_custom_button(__('Approve'), () => {
+        frappe.call({
+          method: "apdm_pharma_customapp.apdm_pharma_customapp.doctype.change_control.change_control.approve_change_control",
+          args: { docname: frm.doc.name },
+          callback: () => {
+            frm.reload_doc();
+          }
+        });
+      }).addClass("btn-primary");
+
+      frm.add_custom_button(__('Reject'), () => {
+        frappe.call({
+          method: "apdm_pharma_customapp.apdm_pharma_customapp.doctype.change_control.change_control.reject_change_control",
+          args: { docname: frm.doc.name },
+          callback: () => {
+            frm.reload_doc();
+          }
+        });
+      }).addClass("btn-danger");
+    }
+
     // Render multiselects for change_area and market
     render_change_area_multiselect(frm);
     render_market_multiselect(frm);
+
+    if (
+      ["QA Approved", "QA Rejected"].includes(frm.doc.status) &&
+      frm.doc.evaluation_departments &&
+      (
+        frappe.user.has_role("Quality Assurance") ||
+        frm.doc.initiating_person === frappe.session.user_fullname
+      )
+    ) {
+      const selected_depts = frm.doc.evaluation_departments
+        .split(',')
+        .map(d => d.trim());
+
+      // 1️⃣ Hide ALL sections first
+      Object.values(TAB_GROUPS).forEach(group => {
+        group.sections.forEach(section => {
+          frm.set_df_property(section, "hidden", 1);
+        });
+      });
+
+      // 2️⃣ Show ONLY CFT edited / selected sections
+      selected_depts.forEach(dept => {
+        const group_key = DEPT_TO_GROUP_MAP[dept];
+        if (group_key && TAB_GROUPS[group_key]) {
+          TAB_GROUPS[group_key].sections.forEach(section => {
+            frm.set_df_property(section, "hidden", 0);
+          });
+        }
+      });
+
+      // 3️⃣ Make EVERYTHING read-only
+      Object.values(FIELD_GROUPS).flat().forEach(fieldname => {
+        if (frm.fields_dict[fieldname]) {
+          frm.set_df_property(fieldname, "read_only", 1);
+        }
+      });
+
+      console.log(
+        "Final view (QA / Initiator): only CFT edited tabs visible, read-only"
+      );
+    }
   },
 
   department: function(frm) {
@@ -580,3 +800,23 @@ function render_market_multiselect(frm) {
     }
   });
 }
+
+frappe.ui.form.on('Change Control', {
+  refresh: function (frm) {
+
+    if (frm.doc.status === "QA Approved") {
+
+      let grid = frm.fields_dict.quality_control_impact_assessment_table.grid;
+
+      // Saare columns read-only
+      grid.update_docfield_property('*', 'read_only', 1);
+
+      // Add / Delete rows bhi band
+      grid.cannot_add_rows = true;
+      grid.cannot_delete_rows = true;
+
+      frm.refresh_field('quality_control_impact_assessment_table');
+    }
+
+  }
+});
